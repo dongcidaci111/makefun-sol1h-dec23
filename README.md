@@ -20,3 +20,16 @@ Run it (it speaks the bars-replay/v1 line protocol on stdin/stdout):
 ```sh
 python3 main.py
 ```
+
+## Strategy notes
+
+Every three bars the seven Solana symbols are ranked by a blend of 4h,
+9h and 18h log-momentum with a penalty for recent hourly volatility.
+The best four names clearing a small positive hurdle are held at about
+19% of equity each; when nothing clears the hurdle, cash is the
+position.  A holding leaves when its score falls to -0.002 or below, or
+when it trades 6% under its cost.  Late in the window a modest fallback
+position in the strongest name keeps the entry above the minimum-trade
+guardrail if the market never offered a qualifying name.  The bot reads
+no clock, environment or randomness, so identical bars always produce
+identical orders.
